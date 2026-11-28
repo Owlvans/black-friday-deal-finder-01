@@ -1,0 +1,223 @@
+/* TagCheck — dark, quiet, premium. Near-black charcoal, hairline borders,
+   one warm amber accent reserved for prices and true lows. System type
+   only; nothing loads over the network. */
+/* One palette, one hue family: warm charcoal neutrals + a single amber.
+   Every color on the page is a shade, tint or intensity of those two —
+   chips and pills differ in weight and intensity, never in hue. */
+:root {
+  --bg: #0a0908;
+  --bg-raise: #12100d;
+  --panel: #15120e;
+  --panel-hover: #1a1712;
+  --line: rgba(238, 228, 205, 0.09);
+  --line-soft: rgba(238, 228, 205, 0.055);
+  --text: #f5f1e8;
+  --muted: #a79e8f;
+  --faint: #6f695d;
+  --accent: #e3ac3f;
+  --accent-soft: rgba(227, 172, 63, 0.13);
+  --radius: 16px;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px rgba(0, 0, 0, 0.28);
+  --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.45), 0 20px 44px rgba(0, 0, 0, 0.38);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+::selection { background: rgba(227, 172, 63, 0.35); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* — Sticky translucent header — */
+.site-header {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(10, 9, 8, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line-soft);
+}
+.header-inner {
+  max-width: 1160px; margin: 0 auto; padding: 14px 24px;
+  display: flex; align-items: center; gap: 28px;
+}
+.brand { display: flex; align-items: baseline; gap: 12px; white-space: nowrap; }
+.brand-name { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+.brand-tag { font-size: 12px; color: var(--faint); letter-spacing: 0.04em; }
+.header-search { flex: 1; max-width: 460px; margin-left: auto; }
+.header-search input {
+  width: 100%; font: inherit; font-size: 14px; color: var(--text);
+  background: var(--bg-raise); border: 1px solid var(--line);
+  border-radius: 999px; padding: 9px 18px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.header-search input::placeholder { color: var(--faint); }
+.header-search input:focus {
+  outline: none; border-color: rgba(227, 172, 63, 0.55);
+  box-shadow: 0 0 0 3px rgba(227, 172, 63, 0.16);
+}
+
+/* — Hero — */
+.hero { max-width: 1160px; margin: 0 auto; padding: 56px 24px 8px; }
+.eyebrow {
+  margin: 0 0 16px; font-size: 12px; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent);
+}
+.hero h1 {
+  margin: 0 0 18px; font-size: 52px; line-height: 1.04;
+  font-weight: 700; letter-spacing: -0.03em;
+}
+.hero-sub { margin: 0; max-width: 620px; color: var(--muted); font-size: 16px; line-height: 1.65; }
+.hero-stats {
+  display: flex; flex-wrap: wrap; margin-top: 34px;
+  border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft);
+}
+.stat { padding: 16px 28px 16px 0; margin-right: 28px; }
+.stat strong { display: block; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+.stat span { font-size: 12px; color: var(--faint); letter-spacing: 0.03em; }
+
+/* — Spotlight: the single best deal — */
+.spotlight { max-width: 1160px; margin: 30px auto 0; padding: 0 24px; }
+.spot-card {
+  display: flex; align-items: center; gap: 12px 28px; flex-wrap: wrap;
+  background: linear-gradient(135deg, #1e190f 0%, var(--panel) 55%);
+  border: 1px solid rgba(227, 172, 63, 0.28); border-radius: var(--radius);
+  padding: 26px 30px; box-shadow: var(--shadow);
+}
+.spot-kicker {
+  width: 100%; margin: 0; font-size: 11px; font-weight: 700;
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent);
+}
+.spot-main { flex: 1 1 300px; }
+.spot-name { margin: 0 0 4px; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+.spot-store { margin: 0; color: var(--muted); font-size: 14px; }
+.spot-evidence { margin: 10px 0 0; color: var(--muted); font-size: 14px; max-width: 520px; }
+.spot-price { text-align: right; }
+.spot-sale { display: block; font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--accent); line-height: 1; }
+.spot-usual { color: var(--faint); text-decoration: line-through; font-size: 16px; }
+.spot-link {
+  display: inline-block; margin-top: 12px; padding: 10px 20px;
+  background: var(--accent); color: #171106; font-weight: 700; font-size: 14px;
+  border-radius: 999px; text-decoration: none;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+.spot-link:hover { background: #efbc55; transform: translateY(-1px); }
+
+/* — One refined control row — */
+.controls {
+  max-width: 1160px; margin: 34px auto 0; padding: 16px 24px;
+  display: flex; gap: 22px; flex-wrap: wrap; align-items: end;
+  border-top: 1px solid var(--line-soft);
+}
+.control { display: flex; flex-direction: column; gap: 6px; }
+.control span {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--faint);
+}
+.control select {
+  font: inherit; font-size: 14px; color: var(--text);
+  background: var(--bg-raise); border: 1px solid var(--line);
+  border-radius: 10px; padding: 8px 10px; min-width: 168px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.control select:focus {
+  outline: none; border-color: rgba(227, 172, 63, 0.55);
+  box-shadow: 0 0 0 3px rgba(227, 172, 63, 0.16);
+}
+.result-line { margin: 0 0 2px auto; color: var(--faint); font-size: 13px; }
+
+/* — Deal cards — */
+main { max-width: 1160px; margin: 0 auto; padding: 20px 24px 10px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(258px, 1fr)); gap: 18px; }
+.card {
+  background: var(--panel); border: 1px solid var(--line-soft);
+  border-radius: var(--radius); padding: 22px;
+  display: flex; flex-direction: column; gap: 10px;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.card:hover {
+  transform: translateY(-3px); background: var(--panel-hover);
+  border-color: var(--line); box-shadow: var(--shadow-lift);
+}
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.card-cat {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--faint);
+}
+.verdict {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+  border-radius: 999px; padding: 3px 10px; white-space: nowrap;
+}
+/* Chips stay inside the amber family: TRUE LOW is the full accent,
+   STRONG a paler sand tint, ROUTINE the warm neutral, INFLATED a dim
+   bronze outline — intensity and weight change, the hue never does. */
+.verdict-true-low { background: rgba(227, 172, 63, 0.18); color: #f0bd58; }
+.verdict-strong { background: rgba(227, 172, 63, 0.08); color: #cdb287; }
+.verdict-routine { background: rgba(238, 228, 205, 0.06); color: var(--muted); }
+.verdict-inflated {
+  background: transparent; color: #97824f;
+  box-shadow: inset 0 0 0 1px rgba(227, 172, 63, 0.3);
+}
+.card h2 { margin: 0; font-size: 17px; font-weight: 650; letter-spacing: -0.015em; line-height: 1.3; min-height: 44px; }
+.store-name { color: var(--muted); font-size: 13px; }
+.price-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: 2px; }
+.sale-price { font-size: 30px; font-weight: 700; letter-spacing: -0.025em; color: var(--accent); line-height: 1.1; }
+.usual-price { color: var(--faint); text-decoration: line-through; font-size: 15px; }
+.unit { color: var(--faint); font-size: 12px; }
+.pct-row { display: flex; }
+.pct {
+  font-size: 12px; font-weight: 700; color: var(--accent);
+  border: 1px solid rgba(227, 172, 63, 0.4); border-radius: 999px; padding: 2px 9px;
+}
+/* Fixed height keeps the Checked line and store link aligned across a row,
+   however long a card's evidence runs. */
+.evidence { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.55; min-height: 63px; }
+.checked { margin: 0; font-size: 12px; color: var(--faint); }
+.store-link {
+  margin-top: auto; padding-top: 12px;
+  border-top: 1px solid var(--line-soft);
+  color: var(--text); text-decoration: none; font-weight: 600; font-size: 14px;
+  transition: color 0.18s ease;
+}
+.store-link:hover { color: var(--accent); }
+.empty { text-align: center; color: var(--muted); padding: 44px 0; }
+
+/* — Footer — */
+.footer {
+  max-width: 1160px; margin: 26px auto 0; padding: 22px 24px 40px;
+  border-top: 1px solid var(--line-soft);
+  color: var(--faint); font-size: 13px; line-height: 1.65;
+}
+.footer strong { color: var(--muted); }
+
+/* — Phone: stacked, unhurried, price still leads — */
+@media (max-width: 620px) {
+  .header-inner { padding: 12px 18px; gap: 16px; flex-wrap: wrap; }
+  .brand-tag { display: none; }
+  .header-search { flex: 1 1 100%; max-width: none; margin-left: 0; order: 2; }
+  .hero { padding: 36px 18px 4px; }
+  .hero h1 { font-size: 36px; }
+  .hero-sub { font-size: 15px; }
+  .stat { padding: 12px 18px 12px 0; margin-right: 18px; }
+  .stat strong { font-size: 19px; }
+  .spotlight { padding: 0 18px; }
+  .spot-card { padding: 22px; gap: 16px; }
+  .spot-price { text-align: left; }
+  .spot-sale { font-size: 38px; }
+  .controls { padding: 14px 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .control select { min-width: 0; width: 100%; }
+  .result-line { margin: 0; grid-column: 1 / -1; }
+  main { padding: 16px 18px 8px; }
+  .grid { grid-template-columns: 1fr; gap: 14px; }
+  .card h2 { min-height: 0; }
+  .footer { padding: 20px 18px 34px; }
+}

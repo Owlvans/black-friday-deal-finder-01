@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TagCheck — Black Friday, honestly graded</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-name">TagCheck</span>
+      <span class="brand-tag">Honest prices only</span>
+    </div>
+    <label class="header-search">
+      <span class="visually-hidden">Search deals</span>
+      <input id="searchBox" type="search" placeholder="Search deals, stores, categories…" autocomplete="off">
+    </label>
+  </div>
+</header>
+
+<section class="hero">
+  <p class="eyebrow">Black Friday · Cyber Monday · Checked 28 Nov 2026</p>
+  <h1>Every discount,<br>honestly graded.</h1>
+  <p class="hero-sub">Thirty real deals from eight stores — each one price-checked, its discount recomputed, and graded from true low to inflated. No hype, no padded list prices passed off as bargains.</p>
+  <div class="hero-stats" id="heroStats"></div>
+</section>
+
+<section class="spotlight" id="spotlight" aria-label="Best deal spotlight"></section>
+
+<section class="controls" aria-label="Filters and sorting">
+  <label class="control">
+    <span>Category</span>
+    <select id="categoryFilter"></select>
+  </label>
+  <label class="control">
+    <span>Store</span>
+    <select id="storeFilter"></select>
+  </label>
+  <label class="control">
+    <span>Minimum discount</span>
+    <select id="discountFilter">
+      <option value="0">Any discount</option>
+      <option value="25">25% off or more</option>
+      <option value="40">40% off or more</option>
+      <option value="50">50% off or more</option>
+      <option value="60">60% off or more</option>
+    </select>
+  </label>
+  <label class="control">
+    <span>Sort</span>
+    <select id="sortSelect">
+      <option value="verdict">Verdict strength</option>
+      <option value="discount">Biggest discount</option>
+      <option value="priceAsc">Lowest price</option>
+      <option value="priceDesc">Highest price</option>
+      <option value="savings">Biggest saving ($)</option>
+    </select>
+  </label>
+  <p class="result-line" id="resultLine" role="status"></p>
+</section>
+
+<main>
+  <div class="grid" id="dealGrid"></div>
+  <p class="empty" id="emptyState" hidden>No deals match that combination. Loosen a filter and the bargains come back.</p>
+</main>
+
+<footer class="footer">
+  <p><strong>How TagCheck grades.</strong> TRUE LOW — matches the lowest price tracked this year. STRONG — a deep, real cut. ROUTINE — a genuine sale price this product sees often, or a small cut. INFLATED — the percentage is measured against a comparable or list figure the product rarely sells at.</p>
+  <p>Prices were checked on 28 Nov 2026 and can change or sell out. Store links open the store's own page for that product. TagCheck is an independent finder, not a store.</p>
+</footer>
+
+<script src="deals.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
